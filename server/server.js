@@ -1,0 +1,24 @@
+import express from "express" ;
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import "dotenv/config" ;
+import { errorHandler } from "./data/assets.js";
+// express server created using express()
+
+const app = express();
+
+app.use(cors({origin:process.env.CLIENT_URL ,credentials:true}))
+app.use(cookieParser());
+app.use(express.json());
+
+// crete routes  
+app.get("/" , (_req,res)=>res.send("server is Live now  ")) 
+
+app.use(errorHandler)
+// to start our backend server first we need our port 
+ const port = process.env.PORT || 3000 ;
+
+//  run server 
+app.listen(port , ()=>{
+    console.log(`server is running at http://localhost:${port}`);  
+})
