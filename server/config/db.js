@@ -4,7 +4,7 @@ export const connectDB = async ()=>{
     
     const mongodbUri= process.env.MONGODB_URI;
             if(!mongodbUri){
-                console.error("MONGODBURI IS NOT DEFINED IN ENVIORNMENTAL VARIABLE")
+                console.error("mongodbUri is not defined in envirnmental variable")
                 process.exit(1);
             }
             try {

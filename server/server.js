@@ -8,9 +8,9 @@ import dns from "node:dns";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 // express server created using express()
-
 const app = express();
 
+//In Express.js, app.use() is used to register middleware functions.
 app.use(cors({origin:process.env.CLIENT_URL ,credentials:true}))
 app.use(cookieParser());
 app.use(express.json());
