@@ -11,7 +11,8 @@ authRouter.post("/signup" , signup)
 // Create login API
 authRouter.post("/login" , login)
 // Create logput API
-authRouter.post("/logout" ,requireAuth ,logout) //here require auth is passed to check whether id is present or not 
+// Allow logout to clear invalid authentication cookies 
+authRouter.post("/logout", logout) //here require auth is passed to check whether id is present or not 
 
 // Create get api for getting the user profile 
 authRouter.get("/me" , requireAuth , me)
