@@ -12,6 +12,9 @@ import {User} from "../model/user.js"
             error:"An account with this email already exists."
         })
     }
+    if(!password){
+        return res.status(401).json({ error:"password is required " })
+    }
     const passwordHash = await bcrypt.hash(password , 10)
     const user = await User.create({ name , email ,passwordHash  })
     // jwt.sign() is a method provided by the jsonwebtoken package.
@@ -78,6 +81,6 @@ export async function logout(_req , res) {
 
 // Return the currently loggedin user's profile
 export async function me(req , res) {
-    const {_id: id , name , email , createdAt}=req.user ;
+    const {_id: id , name , email , createdAt}= req.user ;
     res.json({user : {id ,name ,email ,createdAt}})
  }
