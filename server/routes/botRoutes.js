@@ -1,5 +1,5 @@
 import { Router } from "express" 
-import { createBot, deleteBot, getBot, listBots } from "../controllers/botController";
+import { createBot, deleteBot, getBot, listBots } from "../controllers/botController.js";
 
 const botRouter = Router() 
 botRouter.get("/" , listBots);
