@@ -6,6 +6,7 @@ import { errorHandler } from "./data/assets.js";
 import { connectDB } from "./config/db.js";
 import dns from "node:dns";
 import authRouter from "./routes/authroutes.js";
+import botRouter from "./routes/botRoutes.js";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 // express server created using express()
@@ -19,7 +20,10 @@ app.use(express.json());
 // crete routes  
 app.get("/" , (_req,res)=>res.send("server is Live  ")) 
 //add the authrouter in this main file server.js
-app.use(/api/auth , authRouter)
+app.use("/api/auth" , authRouter) 
+
+// add the botRoutes in this main file server.js 
+app.use("/api/bots" , botRouter )
 
 app.use(errorHandler)
  await connectDB()
